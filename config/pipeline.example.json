@@ -1,0 +1,34 @@
+{
+  "_comment": "Portable example for the optional scheduled-training and model-switching pattern (docs/LABNOTE_CONTEXT.md, section 6.7). Replace placeholder unit names with your own systemd user units. Paths are relative to the pipeline root unless absolute.",
+  "pipeline_root": "./pipeline",
+  "data_dir": "./data",
+  "out_dir": "./out",
+  "denylist": "./config/denylist.local.json",
+  "taxonomy": "./config/taxonomy.json",
+  "serving_unit": "llm-serve-training-target.service",
+  "target_model_id": "training-target-model",
+  "known_serving_units": [
+    "llm-serve-training-target.service",
+    "llm-serve-daily-model.service",
+    "llm-serve-alternate-model.service"
+  ],
+  "serving_unit_patterns": [
+    "llm-serve-*.service"
+  ],
+  "serving_port": 8080,
+  "serving_health_url": "http://localhost:8080/v1/models",
+  "serving_restore_wait_seconds": 180,
+  "vram_free_threshold_mib": 1000,
+  "vram_wait_seconds": 60,
+  "schedule": {
+    "timezone": "UTC",
+    "train_start": "Mon..Fri 03:00",
+    "hard_stop": "Mon..Fri 15:00",
+    "soft_cutoff": "Mon..Fri 14:50",
+    "persistent": false
+  },
+  "restore_policy": {
+    "switch_only_if_training_paused_serving": true,
+    "verify_http_200_and_model_id": true
+  }
+}

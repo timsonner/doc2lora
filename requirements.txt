@@ -1,0 +1,11 @@
+# Workflow A runtime dependencies (Python 3.12 recommended).
+# CPU-only PyTorch wheels: install with
+#   pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+# Licenses: docling family MIT; synthetic-data-kit MIT; torch BSD-3-Clause/Apache-2.0;
+# torchvision BSD-3-Clause; PyYAML MIT. See docs/LICENSES.md for the full resolved set.
+--extra-index-url https://download.pytorch.org/whl/cpu
+docling==2.159.2
+synthetic-data-kit==0.0.5
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu
+PyYAML==6.0.5

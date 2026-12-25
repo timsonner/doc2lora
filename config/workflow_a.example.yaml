@@ -1,0 +1,76 @@
+# Meta Synthetic Data Kit (MIT) configuration template for Workflow A.
+# scripts/run_workflow_a.py loads this file, fills in paths and the endpoint from
+# environment variables, and writes a runtime copy into the output directory:
+#   OPENAI_BASE_URL   default http://localhost:8080/v1
+#   OPENAI_MODEL      model id (auto-discovered from <OPENAI_BASE_URL>/models if unset)
+#   OPENAI_API_KEY    passed to the SDK through the API_ENDPOINT_KEY environment
+#                     variable, never written into the runtime config
+#
+# reasoning_effort: "none"
+#   synthetic-data-kit 0.0.5 has no config key for reasoning_effort, so it is not
+#   set here. Export REASONING_EFFORT=none instead; scripts/sdk_launch.py injects
+#   it into every chat completion request. Recommended for local reasoning models
+#   that would otherwise spend max_tokens on reasoning and return empty content.
+
+paths:
+  input: "out/parsed"
+  output:
+    parsed: "out/parsed"
+    generated: "out/sdk_generated"
+    curated: "out/sdk_curated"
+    final: "out/sdk_final"
+
+llm:
+  provider: "api-endpoint"
+
+api-endpoint:
+  api_base: "${OPENAI_BASE_URL:-http://localhost:8080/v1}"
+  model: "${OPENAI_MODEL:-local-model}"
+  max_retries: 3
+  retry_delay: 2.0
+  sleep_time: 0.2
+
+generation:
+  temperature: 0.4
+  top_p: 0.9
+  processing_strategy: "single"
+  single_call_max_size: 12000
+  chunk_size: 4000
+  overlap: 200
+  max_tokens: 1536
+  num_pairs: 4
+  batch_size: 1
+  enable_deduplication: true
+  similarity_threshold: 0.8
+
+curate:
+  threshold: 7.0
+  batch_size: 2
+  inference_batch: 1
+  temperature: 0.1
+
+format:
+  default: "jsonl"
+  include_metadata: true
+  pretty_json: false
+
+prompts:
+  summary: "Summarize this technical document in 3 concise sentences."
+  qa_generation: |
+    Create {num_pairs} high-signal technical question-answer pairs from the text below.
+    Rules:
+    1. Every question and answer must be strictly supported by the text.
+    2. Do not mention 'the text' or 'the document' in questions.
+    3. Preserve exact technical numbers, flags, formulas, and table values.
+    4. Return ONLY a valid JSON array with no markdown fences and no extra prose:
+    [{"question": "...", "answer": "..."}]
+
+    Text:
+    {text}
+  qa_rating: |
+    Rate each question-answer pair from 1 to 10 on factual accuracy, clarity, and technical value.
+    Return ONLY valid JSON (an object or array of objects) with exact keys question, answer, rating:
+    [{"question": "...", "answer": "...", "rating": 8}]
+
+    QA pairs to rate:
+    {pairs}

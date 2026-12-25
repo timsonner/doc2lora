@@ -1,0 +1,308 @@
+{
+  "model": "nemochonk-nano-95b-obliterated",
+  "sample_pdfs": [
+    "blood_wasm_notes.pdf",
+    "gpu_lora_cookbook.pdf",
+    "linux_diag_guide.pdf"
+  ],
+  "workflow_a": {
+    "parse": {
+      "init_sec": 0.404,
+      "total_parse_sec": 61.365,
+      "total_pages": 6,
+      "sec_per_page": 10.227,
+      "per_pdf": {
+        "blood_wasm_notes.pdf": {
+          "pages": 2,
+          "parse_sec": 57.85,
+          "sec_per_page": 28.925,
+          "chars": 2250,
+          "words": 327,
+          "md_file": "blood_wasm_notes.md"
+        },
+        "gpu_lora_cookbook.pdf": {
+          "pages": 2,
+          "parse_sec": 1.725,
+          "sec_per_page": 0.863,
+          "chars": 2167,
+          "words": 333,
+          "md_file": "gpu_lora_cookbook.md"
+        },
+        "linux_diag_guide.pdf": {
+          "pages": 2,
+          "parse_sec": 1.789,
+          "sec_per_page": 0.895,
+          "chars": 1999,
+          "words": 304,
+          "md_file": "linux_diag_guide.md"
+        }
+      }
+    },
+    "structure": {
+      "heading_text_recall": 1.0,
+      "heading_md_recall": 1.0,
+      "ruled_table_cell_recall": 1.0,
+      "borderless_table_cell_recall": 1.0,
+      "borderless_rendered_as_md_table": true,
+      "code_token_recall": 0.846,
+      "pipe_table_pdfs": 3,
+      "per_pdf": {
+        "blood_wasm_notes.pdf": {
+          "heading_text_recall": 1.0,
+          "heading_md_recall": 1.0,
+          "ruled_cell_recall": 1.0,
+          "borderless_cell_recall": null,
+          "code_token_recall": 1.0,
+          "has_md_pipe_table": true
+        },
+        "gpu_lora_cookbook.pdf": {
+          "heading_text_recall": 1.0,
+          "heading_md_recall": 1.0,
+          "ruled_cell_recall": 1.0,
+          "borderless_cell_recall": null,
+          "code_token_recall": 0.5,
+          "has_md_pipe_table": true
+        },
+        "linux_diag_guide.pdf": {
+          "heading_text_recall": 1.0,
+          "heading_md_recall": 1.0,
+          "ruled_cell_recall": null,
+          "borderless_cell_recall": 1.0,
+          "code_token_recall": 1.0,
+          "has_md_pipe_table": true
+        }
+      }
+    },
+    "generation": {
+      "raw_pair_count": 12,
+      "curated_pair_count": 0,
+      "normalized_pair_count": 12,
+      "total_gen_sec": 706.84,
+      "pairs_per_min": 1.02,
+      "per_pdf": {
+        "blood_wasm_notes.pdf": {
+          "raw_pairs": 4,
+          "curated_pairs": 0,
+          "gen_curate_sec": 211.18
+        },
+        "gpu_lora_cookbook.pdf": {
+          "raw_pairs": 4,
+          "curated_pairs": 0,
+          "gen_curate_sec": 395.66
+        },
+        "linux_diag_guide.pdf": {
+          "raw_pairs": 4,
+          "curated_pairs": 0,
+          "gen_curate_sec": 100.0
+        }
+      },
+      "cli_notes": []
+    },
+    "dedup_and_length": {
+      "count": 12,
+      "exact_dups": 0,
+      "near_dups": 0,
+      "dedup_rate": 0.0,
+      "unique_pairs": 12,
+      "avg_q_words": 16.2,
+      "avg_a_words": 22.1,
+      "no_refusal_rate": 1.0
+    },
+    "grounding": {
+      "avg_lexical_overlap": 0.887,
+      "llm_judge_avg_0_to_2": 2.0,
+      "llm_judge_pass_rate": 1.0,
+      "judged_count": 12
+    },
+    "gate": {
+      "strict_exit_code": 0,
+      "strict_status": "PASS",
+      "verify_receipt_exit_code": 0,
+      "total_input": 12,
+      "passed": 12,
+      "quarantined": 0,
+      "rule_hits": {}
+    }
+  },
+  "workflow_b": {
+    "parse": {
+      "total_parse_sec": 0.18,
+      "total_pages": 6,
+      "sec_per_page": 0.03,
+      "per_pdf": {
+        "blood_wasm_notes.pdf": {
+          "pages": 2,
+          "parse_sec": 0.073,
+          "sec_per_page": 0.036,
+          "chars": 2191,
+          "words": 358,
+          "md_file": "blood_wasm_notes.md"
+        },
+        "gpu_lora_cookbook.pdf": {
+          "pages": 2,
+          "parse_sec": 0.058,
+          "sec_per_page": 0.029,
+          "chars": 2015,
+          "words": 354,
+          "md_file": "gpu_lora_cookbook.md"
+        },
+        "linux_diag_guide.pdf": {
+          "pages": 2,
+          "parse_sec": 0.049,
+          "sec_per_page": 0.025,
+          "chars": 1840,
+          "words": 295,
+          "md_file": "linux_diag_guide.md"
+        }
+      }
+    },
+    "structure": {
+      "heading_text_recall": 0.6,
+      "heading_md_recall": 0.6,
+      "ruled_table_cell_recall": 1.0,
+      "borderless_table_cell_recall": 0.722,
+      "borderless_rendered_as_md_table": false,
+      "code_token_recall": 0.846,
+      "pipe_table_pdfs": 2,
+      "per_pdf": {
+        "blood_wasm_notes.pdf": {
+          "heading_text_recall": 0.8,
+          "heading_md_recall": 0.8,
+          "ruled_cell_recall": 1.0,
+          "borderless_cell_recall": null,
+          "code_token_recall": 1.0,
+          "has_md_pipe_table": true
+        },
+        "gpu_lora_cookbook.pdf": {
+          "heading_text_recall": 0.4,
+          "heading_md_recall": 0.4,
+          "ruled_cell_recall": 1.0,
+          "borderless_cell_recall": null,
+          "code_token_recall": 1.0,
+          "has_md_pipe_table": true
+        },
+        "linux_diag_guide.pdf": {
+          "heading_text_recall": 0.6,
+          "heading_md_recall": 0.6,
+          "ruled_cell_recall": null,
+          "borderless_cell_recall": 0.722,
+          "code_token_recall": 0.333,
+          "has_md_pipe_table": false
+        }
+      }
+    },
+    "generation": {
+      "raw_pair_count": 8,
+      "question_check_passed": 1,
+      "verified_pair_count": 1,
+      "normalized_pair_count": 1,
+      "total_gen_sec": 415.98,
+      "pairs_per_min": 0.14,
+      "per_pdf": {
+        "blood_wasm_notes.pdf": {
+          "worthy": true,
+          "raw_pairs": 4,
+          "question_check_passed": 0,
+          "verified_pairs": 0,
+          "gen_verify_sec": 193.04
+        },
+        "gpu_lora_cookbook.pdf": {
+          "worthy": true,
+          "raw_pairs": 4,
+          "question_check_passed": 1,
+          "verified_pairs": 1,
+          "gen_verify_sec": 216.06
+        },
+        "linux_diag_guide.pdf": {
+          "worthy": false,
+          "raw_pairs": 0,
+          "question_check_passed": 0,
+          "verified_pairs": 0,
+          "gen_verify_sec": 6.88
+        }
+      }
+    },
+    "dedup_and_length": {
+      "count": 1,
+      "exact_dups": 0,
+      "near_dups": 0,
+      "dedup_rate": 0.0,
+      "unique_pairs": 1,
+      "avg_q_words": 54.0,
+      "avg_a_words": 49.0,
+      "no_refusal_rate": 1.0
+    },
+    "grounding": {
+      "avg_lexical_overlap": 0.68,
+      "llm_judge_avg_0_to_2": 2.0,
+      "llm_judge_pass_rate": 1.0,
+      "judged_count": 1
+    },
+    "gate": {
+      "strict_exit_code": 0,
+      "strict_status": "PASS",
+      "verify_receipt_exit_code": 0,
+      "total_input": 1,
+      "passed": 1,
+      "quarantined": 0,
+      "rule_hits": {}
+    }
+  },
+  "license_audit": {
+    "workflow_a": {
+      "docling": {
+        "version": "2.159.2",
+        "license": "MIT"
+      },
+      "docling-core": {
+        "version": "2.110.0",
+        "license": "MIT"
+      },
+      "docling-ibm-models": {
+        "version": "4.0.6",
+        "license": "MIT"
+      },
+      "docling-parse": {
+        "version": "7.29.1",
+        "license": "MIT"
+      },
+      "synthetic-data-kit": {
+        "version": "0.0.5",
+        "license": "MIT"
+      },
+      "pymupdf": null,
+      "pymupdf4llm": null
+    },
+    "workflow_b": {
+      "pdfplumber": {
+        "version": "0.11.11",
+        "license": "MIT License"
+      },
+      "pdfminer-six": {
+        "version": "20260107",
+        "license": "MIT"
+      },
+      "pypdfium2": {
+        "version": "5.16.0",
+        "license": "BSD-3-Clause, Apache-2.0, dependency licenses"
+      },
+      "openai": {
+        "version": "3.76.1",
+        "license": "Apache-2.0"
+      },
+      "pyyaml": {
+        "version": "6.0.5",
+        "license": "MIT"
+      },
+      "reportlab": {
+        "version": "5.2.0",
+        "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab In"
+      },
+      "pymupdf": null,
+      "pymupdf4llm": null
+    },
+    "augmentoolkit_repo_license": "MIT License",
+    "pymupdf_excluded_verified": true,
+    "docling_model_weights_note": "Docling layout & TableFormer weights (ds4sd/docling-models on Hugging Face) are Apache-2.0 / MIT per Docling project model cards."
+  }
+}

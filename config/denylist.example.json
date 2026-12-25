@@ -1,0 +1,20 @@
+{
+  "_comment": "Synthetic example only. Copy to config/denylist.local.json, replace with your real local terms, and chmod 600. Never commit denylist.local.json.",
+  "hostnames": [
+    "example-host-a",
+    "example-host-b",
+    "old-host-alias"
+  ],
+  "domains": [
+    "internal.examplecorp.test"
+  ],
+  "usernames": [
+    "exampleuser"
+  ],
+  "personal_names": [
+    "Exampleperson"
+  ],
+  "extra_terms": [
+    "ExampleProjectNickname"
+  ]
+}

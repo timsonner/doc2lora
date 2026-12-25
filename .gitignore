@@ -1,0 +1,11 @@
+.venv/
+venv/
+data/
+out/
+pipeline/
+config/denylist.local.json
+*.bak*
+__pycache__/
+*.pyc
+.env
+.hf_cache/

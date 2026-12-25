@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "description": "Synthetic technical PDF ground truth for objective structure preservation and factual answerability scoring.",
+  "pdfs": {
+    "blood_wasm_notes.pdf": {
+      "source_type": "software_dev",
+      "pages": 2,
+      "headings": [
+        "Blood WebAssembly Target Notes",
+        "1. Memory Model and Linear Heap",
+        "2. Effect Handlers and Host Imports",
+        "3. Target Feature Comparison",
+        "4. Minimal Build Example"
+      ],
+      "ruled_table_cells": [
+        "wasm32-mvp",
+        "64 KiB",
+        "None",
+        "4 GiB",
+        "O2",
+        "wasm32-simd",
+        "128-bit",
+        "wasm32-wasi",
+        "O3",
+        "native-x86_64",
+        "4 KiB",
+        "256-bit",
+        "128 TiB"
+      ],
+      "borderless_table_cells": [],
+      "code_tokens": [
+        "effect Console",
+        "write_line",
+        "wasm32-unknown-unknown",
+        "--strip-debug",
+        "wasm-validate",
+        "--reproducible-paths"
+      ],
+      "key_facts": [
+        "Each WebAssembly memory page is fixed at 64 KiB",
+        "Maximum addressable linear heap in wasm32 mode is 4 GiB (65536 pages)",
+        "Generational handles pack a 32-bit slot index and 32-bit generation tag into 64 bits",
+        "native-x86_64 uses 4 KiB pages and 256-bit SIMD width"
+      ]
+    },
+    "gpu_lora_cookbook.pdf": {
+      "source_type": "model_training",
+      "pages": 2,
+      "headings": [
+        "QLoRA Fine-Tuning Cookbook",
+        "1. Rank and Alpha Scaling",
+        "2. Memory Budgeting for 4-Bit QLoRA",
+        "3. Recommended Hyperparameter Presets",
+        "4. Evaluation Gate Checklist"
+      ],
+      "ruled_table_cells": [
+        "smoke-1.5b",
+        "8",
+        "16",
+        "0.05",
+        "2e-4",
+        "4.8 GB",
+        "daily-7b",
+        "32",
+        "1e-4",
+        "9.6 GB",
+        "deep-14b",
+        "64",
+        "0.10",
+        "5e-5",
+        "19.5 GB",
+        "full-35b",
+        "3e-5",
+        "42.0 GB"
+      ],
+      "borderless_table_cells": [],
+      "code_tokens": [
+        "DeltaW = (alpha / r) * B * A",
+        "LR_eff = LR_base * sqrt(batch_size / 32)",
+        "paged_adamw_8bit",
+        "max_seq_len"
+      ],
+      "key_facts": [
+        "DeltaW scales by alpha divided by r",
+        "NF4 quantization uses roughly 0.55 bytes per parameter",
+        "daily-7b preset uses rank 16, alpha 32, learning rate 1e-4, and estimated 9.6 GB VRAM",
+        "Held-out perplexity must not regress by more than 2 percent and format compliance must stay above 98 percent"
+      ]
+    },
+    "linux_diag_guide.pdf": {
+      "source_type": "homelab_ops",
+      "pages": 2,
+      "headings": [
+        "Linux Service Diagnostics Guide",
+        "1. Triage Order: CPU, Memory, Disk, Network",
+        "2. Systemd Unit Health Checks",
+        "3. Essential CLI Flags Reference",
+        "4. Safe Rollback Rule"
+      ],
+      "ruled_table_cells": [],
+      "borderless_table_cells": [
+        "vmstat",
+        "1 5",
+        "Run queue, swap, CPU steal",
+        "Very low",
+        "iostat",
+        "-xz 1",
+        "Device await and queue depth",
+        "Low",
+        "journalctl",
+        "-u UNIT -p err",
+        "Error-level unit logs only",
+        "ss",
+        "-tulnp",
+        "Listening TCP/UDP sockets",
+        "perf stat",
+        "-d COMMAND",
+        "IPC, cache misses, branches",
+        "Medium"
+      ],
+      "code_tokens": [
+        "systemctl --user status example-worker.service --no-pager",
+        "journalctl --user -u example-worker.service -n 50 --no-pager",
+        "systemd-analyze verify"
+      ],
+      "key_facts": [
+        "Follow the USE method (Utilization, Saturation, Errors) in order: CPU, Memory, Disk, Network",
+        "Inspect MemAvailable rather than MemFree",
+        "iostat -xz 1 measures device await and queue depth",
+        "Verify unit file syntax with systemd-analyze verify before daemon-reload"
+      ]
+    }
+  }
+}

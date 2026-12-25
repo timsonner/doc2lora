@@ -1,0 +1,105 @@
+{
+  "version": "0.1-draft",
+  "created": "2026-12-23",
+  "design": "Bot-agnostic: types are static capability categories. Bots are only a capture-time hint (source_bot_hint) and never enter the prompt.",
+  "types": [
+    {
+      "rank": 1,
+      "key": "software_dev",
+      "name": "Software dev",
+      "target_share": 0.22,
+      "training_role": "core reasoning + code",
+      "pii_risk": "low"
+    },
+    {
+      "rank": 2,
+      "key": "homelab_ops",
+      "name": "Homelab / ops",
+      "target_share": 0.18,
+      "training_role": "core reasoning + procedural diagnostics",
+      "pii_risk": "medium (hosts, LAN IPs, vault refs)"
+    },
+    {
+      "rank": 3,
+      "key": "model_training",
+      "name": "Model training / ML engineering",
+      "target_share": 0.14,
+      "training_role": "domain knowledge + core reasoning",
+      "pii_risk": "low"
+    },
+    {
+      "rank": 4,
+      "key": "cyber_security",
+      "name": "Cyber / security (defensive, technique-focused)",
+      "target_share": 0.1,
+      "training_role": "domain knowledge (defensive)",
+      "pii_risk": "medium",
+      "filters": [
+        "drop canned refusals",
+        "drop exploit PoCs / payloads / webshell steps",
+        "drop unauthorized or live third-party targets",
+        "drop raw victim or secret artifacts"
+      ]
+    },
+    {
+      "rank": 5,
+      "key": "research",
+      "name": "Research",
+      "target_share": 0.1,
+      "training_role": "core reasoning + citation hygiene",
+      "pii_risk": "low"
+    },
+    {
+      "rank": 6,
+      "key": "content",
+      "name": "Content",
+      "target_share": 0.1,
+      "training_role": "style / voice adaptation (split from factual Q&A)",
+      "pii_risk": "low"
+    },
+    {
+      "rank": 7,
+      "key": "genealogy",
+      "name": "Genealogy",
+      "target_share": 0.04,
+      "training_role": "method / eval-leaning; anonymize family details",
+      "pii_risk": "high (living relatives)"
+    },
+    {
+      "rank": 8,
+      "key": "finance",
+      "name": "Finance",
+      "target_share": 0.04,
+      "training_role": "methodology only; mostly eval",
+      "pii_risk": "high (balances, accounts)"
+    },
+    {
+      "rank": null,
+      "key": "_replay",
+      "name": "Curated replay pool (general + prior accepted pairs)",
+      "target_share": 0.08,
+      "training_role": "catastrophic-forgetting guard"
+    }
+  ],
+  "schema": {
+    "required": [
+      "id",
+      "source_type",
+      "quality_score",
+      "captured_date",
+      "pii_scrubbed",
+      "has_verified_outcome",
+      "messages"
+    ],
+    "optional": [
+      "source_bot_hint",
+      "notes",
+      "split"
+    ],
+    "messages": "OpenAI chat format: optional system, then alternating user/assistant, ending on assistant"
+  },
+  "quality_gate": {
+    "min_quality_score": 0.7,
+    "holdout_fraction": 0.1
+  }
+}
